@@ -1,0 +1,52 @@
+{
+  "anudeepnd": {
+    "last_count": 191,
+    "last_success": "2026-12-04T17:06:54Z",
+    "last_success_ist": "2026-12-04 22:36:54 IST"
+  },
+  "cert_polska": {
+    "last_count": 127947,
+    "last_success": "2026-12-05T10:53:13Z",
+    "last_success_ist": "2026-12-05 16:23:13 IST"
+  },
+  "dandelionsprout": {
+    "last_count": 285,
+    "last_success": "2026-12-04T17:06:54Z",
+    "last_success_ist": "2026-12-04 22:36:54 IST"
+  },
+  "destroylist": {
+    "last_count": 140250,
+    "last_success": "2026-12-05T10:53:17Z",
+    "last_success_ist": "2026-12-05 16:23:17 IST"
+  },
+  "hagezi_tif": {
+    "last_count": 869485,
+    "last_success": "2026-12-05T10:53:23Z",
+    "last_success_ist": "2026-12-05 16:23:23 IST"
+  },
+  "hagezi_ultimate": {
+    "last_count": 278605,
+    "last_success": "2026-12-05T10:53:26Z",
+    "last_success_ist": "2026-12-05 16:23:26 IST"
+  },
+  "openphish": {
+    "last_count": 275,
+    "last_success": "2026-12-05T01:03:40Z",
+    "last_success_ist": "2026-12-05 06:33:40 IST"
+  },
+  "phishing_database": {
+    "last_count": 386093,
+    "last_success": "2026-12-05T10:53:11Z",
+    "last_success_ist": "2026-12-05 16:23:11 IST"
+  },
+  "phishtank": {
+    "last_count": 15722,
+    "last_success": "2026-12-05T01:03:46Z",
+    "last_success_ist": "2026-12-05 06:33:46 IST"
+  },
+  "threatfox": {
+    "last_count": 25272,
+    "last_success": "2026-12-05T10:53:18Z",
+    "last_success_ist": "2026-12-05 16:23:18 IST"
+  }
+}
