@@ -1,0 +1,124 @@
+{
+  "allowlist_entries": 1353,
+  "allowlist_sources": {
+    "anudeepnd": {
+      "domain_count": 191,
+      "last_success": "2026-12-26T02:25:14Z",
+      "last_success_ist": "2026-12-26 07:55:14 IST",
+      "matched_blocked_domains": 6,
+      "name": "AnudeepND Whitelist",
+      "refresh_interval_hours": 24,
+      "status": "cached",
+      "url": "https://raw.githubusercontent.com/anudeepND/whitelist/master/domains/whitelist.txt"
+    },
+    "dandelionsprout": {
+      "domain_count": 285,
+      "last_success": "2026-12-26T02:25:14Z",
+      "last_success_ist": "2026-12-26 07:55:14 IST",
+      "matched_blocked_domains": 6,
+      "name": "DandelionSprout AdGuard Home Whitelist",
+      "refresh_interval_hours": 24,
+      "status": "cached",
+      "url": "https://raw.githubusercontent.com/DandelionSprout/AdGuard-Home-Whitelist/master/whitelist.txt"
+    }
+  },
+  "external_allowlist_entries": 300,
+  "external_allowlist_matches": 6,
+  "final_unique_domains": 515704,
+  "generated_at": "2026-12-26T17:44:31Z",
+  "generated_at_ist": "2026-12-26 23:14:31 IST",
+  "hagezi_both_covered_domains": 35279,
+  "hagezi_covered_domains": 150323,
+  "hagezi_reference_sources": {
+    "hagezi_tif": {
+      "domain_count": 854970,
+      "last_success": "2026-12-26T17:44:23Z",
+      "last_success_ist": "2026-12-26 23:14:23 IST",
+      "matched_blocked_domains": 129429,
+      "name": "HaGeZi Threat Intelligence Feeds (TIF)",
+      "refresh_interval_hours": 6,
+      "status": "updated",
+      "url": "https://github.com/hagezi/dns-blocklists/blob/main/wildcard/tif-onlydomains.txt"
+    },
+    "hagezi_ultimate": {
+      "domain_count": 300905,
+      "last_success": "2026-12-26T17:44:26Z",
+      "last_success_ist": "2026-12-26 23:14:26 IST",
+      "matched_blocked_domains": 56173,
+      "name": "HaGeZi Multi Ultimate",
+      "refresh_interval_hours": 6,
+      "status": "updated",
+      "url": "https://github.com/hagezi/dns-blocklists/blob/main/wildcard/ultimate-onlydomains.txt"
+    }
+  },
+  "hagezi_tif_covered_domains": 129429,
+  "hagezi_ultimate_covered_domains": 56173,
+  "local_allowlist_entries": 1093,
+  "local_allowlist_matches": 32,
+  "overlap": {
+    "source_count_distribution": {
+      "1_source": 650969,
+      "2_source": 16529,
+      "3_source": 284
+    }
+  },
+  "raw_unique_domains": 667782,
+  "sources": {
+    "cert_polska": {
+      "domain_count": 129862,
+      "last_success": "2026-12-26T17:44:11Z",
+      "last_success_ist": "2026-12-26 23:14:11 IST",
+      "name": "CERT Polska Warning List v2",
+      "refresh_interval_hours": 2,
+      "status": "updated",
+      "url": "https://hole.cert.pl/domains/v2/domains.txt"
+    },
+    "destroylist": {
+      "domain_count": 127195,
+      "last_success": "2026-12-26T17:44:13Z",
+      "last_success_ist": "2026-12-26 23:14:13 IST",
+      "name": "PhishDestroy Destroylist Primary Active",
+      "refresh_interval_hours": 2,
+      "status": "updated",
+      "url": "https://cdn.jsdelivr.net/gh/phishdestroy/destroylist@main/rootlist/formats/primary_active/domains.txt"
+    },
+    "openphish": {
+      "domain_count": 254,
+      "last_success": "2026-12-26T17:44:09Z",
+      "last_success_ist": "2026-12-26 23:14:09 IST",
+      "name": "OpenPhish Community Feed",
+      "refresh_interval_hours": 12,
+      "status": "updated",
+      "url": "https://raw.githubusercontent.com/openphish/public_feed/main/feed.txt"
+    },
+    "phishing_database": {
+      "domain_count": 387281,
+      "last_success": "2026-12-21T15:45:11Z",
+      "last_success_ist": "2026-12-21 21:15:11 IST",
+      "name": "Phishing.Database",
+      "refresh_interval_hours": 2,
+      "status": "stale",
+      "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt"
+    },
+    "phishtank": {
+      "domain_count": 13829,
+      "last_success": "2026-12-26T17:44:14Z",
+      "last_success_ist": "2026-12-26 23:14:14 IST",
+      "name": "PhishTank online-valid",
+      "refresh_interval_hours": 12,
+      "status": "updated",
+      "url": "https://data.phishtank.com/data/online-valid.csv"
+    },
+    "threatfox": {
+      "domain_count": 26458,
+      "last_success": "2026-12-26T17:44:19Z",
+      "last_success_ist": "2026-12-26 23:14:19 IST",
+      "name": "ThreatFox Malware / C2 Domains",
+      "refresh_interval_hours": 2,
+      "status": "updated",
+      "url": "https://threatfox.abuse.ch/downloads/hostfile/"
+    }
+  },
+  "trusted_suffix_entries": 34,
+  "trusted_suffix_matches": 1733
+}
