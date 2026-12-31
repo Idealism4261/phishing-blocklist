@@ -34,11 +34,15 @@ HOSTNAME_LABEL_RE = re.compile(
 SOURCES = {
     "phishing_database": {
         "name": "Phishing.Database",
-        "url": (
-            "https://raw.githubusercontent.com/"
-            "Phishing-Database/Phishing.Database/master/"
-            "phishing-domains-ACTIVE.txt"
-        ),
+        "urls": [
+            "https://phish.co.za/latest/phishing-domains-ACTIVE.txt",
+            (
+                "https://raw.githubusercontent.com/"
+                "Phishing-Database/Phishing.Database/master/"
+                "phishing-domains-ACTIVE.txt"
+            ),
+        ],
+        "public_url": "https://phish.co.za/latest/phishing-domains-ACTIVE.txt",
         "interval_hours": 2,
         "parser": "domains",
     },
