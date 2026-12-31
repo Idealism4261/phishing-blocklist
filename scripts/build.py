@@ -103,13 +103,27 @@ SOURCES = {
 REFERENCE_SOURCES = {
     "hagezi_tif": {
         "name": "HaGeZi Threat Intelligence Feeds (TIF)",
-        "url": (
-            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/"
-            "wildcard/tif-onlydomains.txt"
-        ),
+        "urls": [
+            (
+                "https://gitlab.com/hagezi/mirror/-/raw/main/"
+                "dns-blocklists/wildcard/tif-onlydomains.txt"
+            ),
+            (
+                "https://gitlab.com/hagezi/mirror/-/raw/main/"
+                "dns-blocklists/adblock/tif.txt"
+            ),
+            (
+                "https://raw.githubusercontent.com/hagezi/dns-blocklists/"
+                "main/wildcard/tif-onlydomains.txt"
+            ),
+            (
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/"
+                "wildcard/tif-onlydomains.txt"
+            ),
+        ],
         "public_url": (
-            "https://github.com/hagezi/dns-blocklists/blob/main/"
-            "wildcard/tif-onlydomains.txt"
+            "https://gitlab.com/hagezi/mirror/-/blob/main/"
+            "dns-blocklists/wildcard/tif-onlydomains.txt"
         ),
         "interval_hours": 6,
         "parser": "domains",
@@ -117,13 +131,27 @@ REFERENCE_SOURCES = {
 
     "hagezi_ultimate": {
         "name": "HaGeZi Multi Ultimate",
-        "url": (
-            "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/"
-            "wildcard/ultimate-onlydomains.txt"
-        ),
+        "urls": [
+            (
+                "https://gitlab.com/hagezi/mirror/-/raw/main/"
+                "dns-blocklists/wildcard/ultimate-onlydomains.txt"
+            ),
+            (
+                "https://gitlab.com/hagezi/mirror/-/raw/main/"
+                "dns-blocklists/adblock/ultimate.txt"
+            ),
+            (
+                "https://raw.githubusercontent.com/hagezi/dns-blocklists/"
+                "main/wildcard/ultimate-onlydomains.txt"
+            ),
+            (
+                "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/"
+                "wildcard/ultimate-onlydomains.txt"
+            ),
+        ],
         "public_url": (
-            "https://github.com/hagezi/dns-blocklists/blob/main/"
-            "wildcard/ultimate-onlydomains.txt"
+            "https://gitlab.com/hagezi/mirror/-/blob/main/"
+            "dns-blocklists/wildcard/ultimate-onlydomains.txt"
         ),
         "interval_hours": 6,
         "parser": "domains",
@@ -152,7 +180,6 @@ ALLOWLIST_SOURCES = {
         "parser": "allowlist",
     },
 }
-
 
 
 def utc_now() -> datetime:
@@ -197,7 +224,7 @@ def normalize_hostname(value: str) -> str | None:
 
     value = value.strip()
 
-    if not value or value.startswith("#"):
+    if not value or value.startswith(("#", "!", "[")):
         return None
 
     # Remove inline comments.
@@ -616,11 +643,17 @@ def is_due(
     )
 
 
-def resolve_source_url(source: dict) -> str:
-    """Resolve a source URL, including authenticated URL templates."""
+def resolve_source_urls(source: dict) -> list[str]:
+    """Resolve one or more candidate URLs for a source."""
+
+    if "urls" in source:
+        urls = [u.strip() for u in source["urls"] if u and u.strip()]
+        if urls:
+            return urls
+        raise RuntimeError("Source 'urls' list is empty")
 
     if "url" in source:
-        return source["url"]
+        return [source["url"]]
 
     url_env = source.get("url_env")
 
@@ -628,7 +661,7 @@ def resolve_source_url(source: dict) -> str:
         configured_url = os.environ.get(url_env, "").strip()
 
         if configured_url:
-            return configured_url
+            return [configured_url]
 
     template = source.get("url_template")
     auth_env = source.get("auth_env")
@@ -641,7 +674,7 @@ def resolve_source_url(source: dict) -> str:
                 f"Required environment variable {auth_env} is not set"
             )
 
-        return template.format(auth_key=auth_key)
+        return [template.format(auth_key=auth_key)]
 
     raise RuntimeError("Source has no usable URL configuration")
 
@@ -722,36 +755,43 @@ def refresh_source(
     previous_count = len(snapshot)
 
     try:
-        url = resolve_source_url(source)
+        urls = resolve_source_urls(source)
+        errors: list[str] = []
+        domains: set[str] | None = None
+        used_url: str | None = None
 
-        text = download_feed(
-            url
-        )
+        for url in urls:
+            try:
+                text = download_feed(url)
+                candidate = parse_feed(text, source["parser"])
 
-        domains = parse_feed(
-            text,
-            source["parser"],
-        )
+                if not candidate:
+                    raise ValueError("Feed produced zero valid domains")
 
-        if not domains:
-            raise ValueError(
-                "Feed produced zero valid domains"
-            )
+                # Protect against catastrophic feed corruption.
+                #
+                # If a previously healthy feed suddenly falls below
+                # 5% of its previous size, treat it as suspicious.
+                if (
+                    previous_count >= 100
+                    and len(candidate) < previous_count * 0.05
+                ):
+                    raise ValueError(
+                        "Suspicious feed size drop: "
+                        f"{previous_count:,} -> "
+                        f"{len(candidate):,} domains"
+                    )
 
-        # Protect against catastrophic feed corruption.
-        #
-        # If a previously healthy feed suddenly falls below
-        # 5% of its previous size, treat it as suspicious.
-        if (
-            previous_count >= 100
-            and len(domains)
-            < previous_count * 0.05
-        ):
-            raise ValueError(
-                "Suspicious feed size drop: "
-                f"{previous_count:,} -> "
-                f"{len(domains):,} domains"
-            )
+                domains = candidate
+                used_url = url
+                break
+
+            except Exception as exc:
+                print(f"  Mirror/source failed ({url}): {exc}")
+                errors.append(f"{url}: {exc}")
+
+        if domains is None or used_url is None:
+            raise ValueError("; ".join(errors))
 
         save_snapshot(
             source_id,
@@ -764,11 +804,13 @@ def refresh_source(
             "last_success": utc_string(now),
             "last_success_ist": ist_string(now),
             "last_count": len(domains),
+            "source_url": used_url,
         }
 
         print(
             f"  Updated: "
-            f"{len(domains):,} domains"
+            f"{len(domains):,} domains "
+            f"(from {used_url})"
         )
 
         return domains, "updated"
@@ -974,7 +1016,6 @@ def build_combined(
         ),
         "final_unique": len(final_domains),
     }, external_matches, reference_matches
-
 
 
 def calculate_overlap(
@@ -1243,7 +1284,6 @@ def write_statistics(
         f.write("\n")
 
 
-
 def write_final_list(
     source_domains: dict[str, set[str]],
     final_domains: set[str],
@@ -1395,7 +1435,6 @@ def write_final_list(
             f.write(
                 f"||{domain}^\n"
             )
-
 
 
 def main() -> None:
@@ -1614,7 +1653,6 @@ def main() -> None:
     print(
         "Build completed successfully."
     )
-
 
 
 if __name__ == "__main__":
