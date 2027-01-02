@@ -1,0 +1,62 @@
+{
+  "anudeepnd": {
+    "last_count": 191,
+    "last_success": "2027-01-02T15:29:07Z",
+    "last_success_ist": "2027-01-02 20:59:07 IST",
+    "source_url": "https://raw.githubusercontent.com/anudeepND/whitelist/master/domains/whitelist.txt"
+  },
+  "cert_polska": {
+    "last_count": 129107,
+    "last_success": "2027-01-02T15:28:51Z",
+    "last_success_ist": "2027-01-02 20:58:51 IST",
+    "source_url": "https://hole.cert.pl/domains/v2/domains.txt"
+  },
+  "dandelionsprout": {
+    "last_count": 285,
+    "last_success": "2027-01-02T15:29:07Z",
+    "last_success_ist": "2027-01-02 20:59:07 IST",
+    "source_url": "https://raw.githubusercontent.com/DandelionSprout/AdGuard-Home-Whitelist/master/whitelist.txt"
+  },
+  "destroylist": {
+    "last_count": 124988,
+    "last_success": "2027-01-02T15:28:52Z",
+    "last_success_ist": "2027-01-02 20:58:52 IST",
+    "source_url": "https://cdn.jsdelivr.net/gh/phishdestroy/destroylist@main/rootlist/formats/primary_active/domains.txt"
+  },
+  "hagezi_tif": {
+    "last_count": 997001,
+    "last_success": "2027-01-02T15:29:04Z",
+    "last_success_ist": "2027-01-02 20:59:04 IST",
+    "source_url": "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/tif-onlydomains.txt"
+  },
+  "hagezi_ultimate": {
+    "last_count": 305999,
+    "last_success": "2027-01-02T15:29:07Z",
+    "last_success_ist": "2027-01-02 20:59:07 IST",
+    "source_url": "https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/ultimate-onlydomains.txt"
+  },
+  "openphish": {
+    "last_count": 214,
+    "last_success": "2027-01-02T06:44:17Z",
+    "last_success_ist": "2027-01-02 12:14:17 IST",
+    "source_url": "https://raw.githubusercontent.com/openphish/public_feed/main/feed.txt"
+  },
+  "phishing_database": {
+    "last_count": 387330,
+    "last_success": "2027-01-02T15:28:49Z",
+    "last_success_ist": "2027-01-02 20:58:49 IST",
+    "source_url": "https://phish.co.za/latest/phishing-domains-ACTIVE.txt"
+  },
+  "phishtank": {
+    "last_count": 13480,
+    "last_success": "2027-01-02T06:44:22Z",
+    "last_success_ist": "2027-01-02 12:14:22 IST",
+    "source_url": "https://data.phishtank.com/data/online-valid.csv"
+  },
+  "threatfox": {
+    "last_count": 26317,
+    "last_success": "2027-01-02T15:28:57Z",
+    "last_success_ist": "2027-01-02 20:58:57 IST",
+    "source_url": "https://threatfox-api.abuse.ch/v2/files/exports/6383fa57cff7005453566e4a37c61502cf1c48eb80bdc794/hostfile.txt"
+  }
+}
